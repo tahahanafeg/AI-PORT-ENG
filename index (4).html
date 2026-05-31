@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Pharma Marketers — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#050505;--paper:#f2f0eb;--glow:rgba(242,240,235,0.9);
+  --dim:rgba(242,240,235,0.22);--mid:rgba(242,240,235,0.5);
+  --border:rgba(242,240,235,0.13);--surface:rgba(242,240,235,0.05);
+  --strong:rgba(242,240,235,0.75);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:crosshair}
+
+/* GRID + SCANLINES */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:1}
+
+/* CURSOR */
+#cg{position:fixed;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.035) 0%,transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:2;transition:left .08s,top .08s}
+
+/* TYPOGRAPHY */
+.mono{font-family:'Share Tech Mono',monospace}
+.display{font-family:'Bebas Neue',sans-serif}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 24px 80px;z-index:3;overflow:hidden}
+.hero-bg{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:clamp(140px,25vw,360px);color:rgba(242,240,235,0.022);letter-spacing:.05em;user-select:none;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.hero-badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.35em;color:var(--mid);border:1px solid var(--border);padding:7px 20px;margin-bottom:36px;text-transform:uppercase;animation:fid .9s ease both}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,11vw,130px);letter-spacing:.06em;line-height:.92;text-transform:uppercase;text-shadow:0 0 18px rgba(255,255,255,.4),0 0 60px rgba(255,255,255,.12);animation:gp 4s ease-in-out infinite,fiu .9s .2s ease both;margin-bottom:10px}
+.hero-sub{font-size:clamp(13px,2vw,20px);font-weight:300;letter-spacing:.22em;color:var(--mid);text-transform:uppercase;margin-bottom:44px;animation:fiu .9s .4s ease both}
+.hero-promise{max-width:700px;font-size:clamp(14px,1.8vw,17px);font-weight:400;line-height:1.75;color:rgba(242,240,235,.58);margin-bottom:60px;animation:fiu .9s .6s ease both}
+.hero-promise em{color:var(--paper);font-style:normal;text-shadow:0 0 14px rgba(255,255,255,.5)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fiu .9s .8s ease both}
+.btn{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:13px 34px;border:1px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;text-shadow:0 0 8px rgba(255,255,255,.35)}
+.btn:hover{background:var(--paper);color:var(--ink);text-shadow:none;box-shadow:0 0 28px rgba(255,255,255,.28)}
+.btn-ghost{border-color:var(--border);color:var(--mid)}
+.btn-ghost:hover{border-color:var(--mid);background:transparent;color:var(--paper);box-shadow:none}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:fiu 1.5s 1.2s ease both}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--mid),transparent);animation:sp 2s ease-in-out infinite}
+.scroll-lbl{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.3em;color:var(--dim)}
+
+/* SHARED SECTION WRAPPER */
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* SECTION HEAD */
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:60px}
+.sec-num{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.2em}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4.5vw,56px);letter-spacing:.08em;text-shadow:0 0 22px rgba(255,255,255,.18)}
+
+/* CHALLENGE STRIP */
+.challenge{position:relative;z-index:3;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:70px 32px;overflow:hidden}
+.challenge::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--mid),transparent)}
+.ch-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ch-quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3.8vw,50px);line-height:1.05;letter-spacing:.05em;text-shadow:0 0 24px rgba(255,255,255,.18)}
+.ch-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ch-list li{display:flex;align-items:flex-start;gap:12px;font-size:15px;font-weight:400;letter-spacing:.06em;color:var(--strong)}
+.ch-list li::before{content:'//';font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);flex-shrink:0;margin-top:3px}
+
+/* DAY-IN-LIFE */
+.day-section{position:relative;z-index:3;padding:90px 0}
+.day-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:56px}
+.day-item{border:1px solid var(--border);padding:28px 22px;transition:all .35s;position:relative;overflow:hidden}
+.day-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--mid),transparent);opacity:0;transition:opacity .35s}
+.day-item:hover{background:var(--surface);border-color:rgba(242,240,235,.28)}
+.day-item:hover::before{opacity:1}
+.day-time{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.25em;color:var(--dim);margin-bottom:14px}
+.day-icon{font-size:22px;margin-bottom:12px;opacity:.4}
+.day-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;margin-bottom:10px}
+.day-tasks{list-style:none;display:flex;flex-direction:column;gap:6px}
+.day-tasks li{font-size:12px;color:var(--mid);letter-spacing:.05em}
+.day-pain{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(242,240,235,.35);letter-spacing:.1em}
+
+/* MODULE NAV */
+.mod-nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 32px}
+.mod-nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto}
+.mod-nav-item{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:16px 20px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;transition:all .3s;text-decoration:none;display:block}
+.mod-nav-item:hover,.mod-nav-item.active{color:var(--paper);border-bottom-color:var(--paper);text-shadow:0 0 10px rgba(255,255,255,.4)}
+
+/* MODULES */
+.modules-section{position:relative;z-index:3;padding:90px 0}
+
+/* SINGLE MODULE BLOCK */
+.module-block{margin-bottom:4px;border:1px solid var(--border);position:relative;overflow:hidden}
+.module-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,transparent,rgba(242,240,235,.5),transparent);opacity:0;transition:opacity .4s}
+.module-block:hover::before,.module-block.open::before{opacity:1}
+
+/* MODULE HEADER TRIGGER */
+.mod-trigger{width:100%;background:none;border:none;color:var(--paper);cursor:pointer;display:grid;grid-template-columns:110px 1fr auto 40px;align-items:center;gap:28px;padding:32px 40px;text-align:left;transition:background .3s}
+.mod-trigger:hover,.module-block.open .mod-trigger{background:var(--surface)}
+.mod-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--dim);letter-spacing:.05em;line-height:1;transition:all .4s}
+.module-block.open .mod-num,.module-block:hover .mod-num{color:rgba(242,240,235,.5);text-shadow:0 0 30px rgba(255,255,255,.3)}
+.mod-info{}
+.mod-tag{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.28em;color:var(--dim);margin-bottom:6px}
+.mod-name{font-family:'Rajdhani',sans-serif;font-size:clamp(17px,2.2vw,24px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:text-shadow .4s}
+.module-block.open .mod-name,.module-block:hover .mod-name{text-shadow:0 0 14px rgba(255,255,255,.4)}
+.mod-desc{font-size:13px;font-weight:400;color:var(--mid);letter-spacing:.05em;margin-top:4px}
+.mod-status{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--dim);border:1px solid var(--border);padding:5px 12px;white-space:nowrap}
+.mod-arrow{font-size:20px;color:var(--dim);transition:transform .4s,color .3s;font-family:'Share Tech Mono',monospace}
+.module-block.open .mod-arrow{transform:rotate(90deg);color:var(--mid)}
+
+/* MODULE BODY */
+.mod-body{display:none;padding:0 40px 40px;border-top:1px solid var(--border)}
+.module-block.open .mod-body{display:block}
+
+/* INSIDE MODULE: LAYOUT */
+.mod-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:28px}
+.mod-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+.mod-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+
+/* MODULE CONTENT BLOCKS */
+.mc-block{padding:22px 24px;border:1px solid var(--border);position:relative}
+.mc-block.highlight{border-color:rgba(242,240,235,.28);background:var(--surface)}
+.mc-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.28em;color:var(--dim);margin-bottom:12px;text-transform:uppercase}
+.mc-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;margin-bottom:10px;text-shadow:0 0 10px rgba(255,255,255,.15)}
+.mc-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.mc-list li{font-size:13px;color:var(--strong);letter-spacing:.04em;display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.mc-list li::before{content:'›';color:var(--mid);flex-shrink:0;margin-top:1px}
+.mc-text{font-size:13px;color:var(--strong);letter-spacing:.04em;line-height:1.6}
+
+/* WORKFLOW DIAGRAM */
+.wf{display:flex;align-items:center;gap:0;margin:20px 0;flex-wrap:wrap}
+.wf-step{padding:10px 16px;border:1px solid var(--border);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--mid);text-transform:uppercase;white-space:nowrap}
+.wf-arrow{padding:0 8px;color:var(--dim);font-size:16px;font-family:'Share Tech Mono',monospace}
+.wf-step.active{border-color:rgba(242,240,235,.4);color:var(--paper);text-shadow:0 0 8px rgba(255,255,255,.35)}
+
+/* PROMPT BOX */
+.prompt-box{background:rgba(0,0,0,.6);border:1px solid rgba(242,240,235,.18);padding:20px 24px;margin:16px 0;position:relative}
+.prompt-box::before{content:'PROMPT';font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.3em;color:var(--dim);position:absolute;top:-8px;left:16px;background:var(--ink);padding:0 6px}
+.prompt-code{font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(242,240,235,.7);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+
+/* MATRIX / TABLE */
+.mat-wrap{margin:20px 0;overflow-x:auto}
+.mat-table{width:100%;border-collapse:collapse;font-size:12px}
+.mat-table th{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--dim);padding:10px 14px;border:1px solid var(--border);text-align:left}
+.mat-table td{padding:10px 14px;border:1px solid var(--border);color:var(--strong);letter-spacing:.04em}
+.mat-table tr:hover td{background:var(--surface)}
+.cell-inv{background:rgba(242,240,235,.08);color:var(--paper);font-weight:600;text-shadow:0 0 8px rgba(255,255,255,.3)}
+.cell-sel{background:rgba(242,240,235,.03);color:var(--mid)}
+.cell-har{background:rgba(0,0,0,.3);color:rgba(242,240,235,.3)}
+
+/* GE MATRIX VISUAL */
+.ge-visual{display:grid;grid-template-columns:40px 1fr 1fr 1fr;grid-template-rows:40px 1fr 1fr 1fr;gap:3px;margin:20px 0;max-width:460px}
+.ge-axis-y{display:flex;flex-direction:column;justify-content:space-around;align-items:flex-end;padding-right:8px}
+.ge-axis-x{display:flex;justify-content:space-around;align-items:center}
+.ge-axis-lbl{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.15em;color:var(--dim);text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+.ge-cell{padding:12px 10px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border)}
+.ge-inv{background:rgba(242,240,235,.1);color:var(--paper);text-shadow:0 0 8px rgba(255,255,255,.4);border-color:rgba(242,240,235,.3)}
+.ge-sel{background:rgba(242,240,235,.04);color:var(--mid)}
+.ge-har{background:rgba(0,0,0,.3);color:rgba(242,240,235,.25)}
+.ge-corner{border:none;background:none}
+.ge-header{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.15em;color:var(--dim);display:flex;align-items:center;justify-content:center}
+
+/* SCORING TABLE */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:16px 0}
+.score-row{display:grid;grid-template-columns:1fr 80px 60px 70px;gap:0}
+.score-cell{padding:8px 12px;border:1px solid var(--border);font-size:12px;letter-spacing:.04em;color:var(--strong)}
+.score-head{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.18em;color:var(--dim)}
+
+/* POSITIONING STYLES */
+.style-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:16px 0}
+.style-card{padding:18px 16px;border:1px solid var(--border);transition:all .3s}
+.style-card:hover{border-color:rgba(242,240,235,.3);background:var(--surface)}
+.style-icon{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.05em;margin-bottom:8px;text-shadow:0 0 12px rgba(255,255,255,.2)}
+.style-name{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.25em;color:var(--mid);margin-bottom:10px}
+.style-attrs{list-style:none;display:flex;flex-direction:column;gap:5px}
+.style-attrs li{font-size:11px;color:rgba(242,240,235,.5);letter-spacing:.05em}
+
+/* TOOLS ROW */
+.tools-row{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tool-chip{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--dim);border:1px solid var(--border);padding:5px 12px;text-transform:uppercase;transition:all .3s}
+.tool-chip:hover{border-color:var(--mid);color:var(--mid)}
+.tool-chip.primary{border-color:rgba(242,240,235,.3);color:var(--mid)}
+
+/* INSIGHT QUOTE */
+.insight{border-left:2px solid rgba(242,240,235,.3);padding:16px 20px;margin:20px 0;background:var(--surface)}
+.insight-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,2.5vw,28px);letter-spacing:.05em;text-shadow:0 0 12px rgba(255,255,255,.2);line-height:1.15}
+.insight-src{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--dim);margin-top:8px}
+
+/* STEP SEQUENCE */
+.steps{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--dim);line-height:1}
+.step-content{}
+.step-title{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.step-desc{font-size:13px;color:var(--strong);letter-spacing:.04em;line-height:1.55}
+.step-tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.step-tool{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.12em;color:var(--dim);border:1px solid var(--border);padding:3px 8px}
+
+/* APPLE CASE */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:16px 0}
+.case-side{padding:22px 22px;border:1px solid var(--border)}
+.case-side.before{border-color:rgba(242,240,235,.08);opacity:.6}
+.case-side.after{border-color:rgba(242,240,235,.3);background:var(--surface)}
+.case-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.25em;color:var(--dim);margin-bottom:14px}
+.vs-divider{display:flex;align-items:center;justify-content:center;padding:0 8px;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--dim)}
+
+/* COMPARISON */
+.comp-row{display:grid;grid-template-columns:120px 1fr 1fr;gap:3px;border-bottom:1px solid var(--border)}
+.comp-row:last-child{border-bottom:none}
+.comp-dim{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--dim);padding:10px 12px;display:flex;align-items:center}
+.comp-val{padding:10px 12px;font-size:12px;letter-spacing:.05em;color:var(--strong)}
+.comp-val.good{color:var(--paper);text-shadow:0 0 8px rgba(255,255,255,.3)}
+.comp-val.bad{color:rgba(242,240,235,.3)}
+
+/* DELIVERABLES GRID */
+.del-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:16px 0}
+.del-item{padding:16px 18px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:10px}
+.del-n{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--dim);flex-shrink:0;line-height:1}
+.del-text{font-size:12px;color:var(--strong);letter-spacing:.05em;line-height:1.5}
+
+/* BEFORE AFTER */
+.ba-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;margin:16px 0;align-items:stretch}
+.ba-side{border:1px solid var(--border);padding:20px 22px}
+.ba-side.before{opacity:.55}
+.ba-side.after{border-color:rgba(242,240,235,.28);background:var(--surface)}
+.ba-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.25em;color:var(--dim);margin-bottom:12px}
+.ba-mid{display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--dim)}
+
+/* OUTCOME STRIP */
+.outcome-section{position:relative;z-index:3;padding:90px 0;background:var(--surface);border-top:1px solid var(--border)}
+.outcome-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:56px}
+.out-item{padding:28px 22px;border:1px solid var(--border);transition:all .3s}
+.out-item:hover{border-color:rgba(242,240,235,.28);background:rgba(242,240,235,.03)}
+.out-num{font-family:'Bebas Neue',sans-serif;font-size:44px;color:rgba(242,240,235,.07);line-height:1;margin-bottom:10px;transition:all .3s}
+.out-item:hover .out-num{color:rgba(242,240,235,.12);text-shadow:0 0 20px rgba(255,255,255,.2)}
+.out-text{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,240,235,.65);line-height:1.5}
+
+/* STACK */
+.stack-section{position:relative;z-index:3;padding:90px 0}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:2px;margin-top:52px}
+.stack-item{padding:18px 14px;border:1px solid var(--border);text-align:center;transition:all .3s;display:flex;flex-direction:column;align-items:center;gap:7px}
+.stack-item:hover{border-color:rgba(242,240,235,.28);background:var(--surface);box-shadow:0 0 20px rgba(255,255,255,.03)}
+.stack-name{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.12em;color:rgba(242,240,235,.55);text-transform:uppercase}
+.stack-cat{font-size:9px;letter-spacing:.15em;color:var(--dim);text-transform:uppercase}
+
+/* FINAL CTA */
+.final{position:relative;z-index:3;text-align:center;padding:130px 24px 110px;border-top:1px solid var(--border);overflow:hidden}
+.final::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:56px;background:linear-gradient(to bottom,var(--mid),transparent)}
+.f-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.022) 0%,transparent 60%);pointer-events:none}
+.f-label{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.4em;color:var(--dim);margin-bottom:24px}
+.f-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,7vw,88px);letter-spacing:.06em;line-height:1;text-shadow:0 0 28px rgba(255,255,255,.28),0 0 80px rgba(255,255,255,.1);margin-bottom:26px;animation:gp 5s ease-in-out infinite}
+.f-sub{font-size:16px;font-weight:300;color:rgba(242,240,235,.42);letter-spacing:.1em;margin-bottom:50px;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* FOOTER */
+footer{position:relative;z-index:3;border-top:1px solid var(--border);padding:24px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.12em;text-shadow:0 0 10px rgba(255,255,255,.22)}
+.f-meta{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ANIMATIONS */
+@keyframes gp{0%,100%{text-shadow:0 0 18px rgba(255,255,255,.35),0 0 50px rgba(255,255,255,.1)}50%{text-shadow:0 0 28px rgba(255,255,255,.55),0 0 90px rgba(255,255,255,.2)}}
+@keyframes fid{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fiu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sp{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.15)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .ch-grid,.mod-grid-3,.mod-grid-4,.style-grid,.del-grid,.day-grid,.outcome-grid{grid-template-columns:1fr 1fr}
+  .mod-grid-2,.case-grid,.ba-grid{grid-template-columns:1fr}
+  .score-grid,.comp-row{grid-template-columns:1fr}
+  .ba-mid{display:none}
+  .mod-trigger{grid-template-columns:70px 1fr 30px;gap:16px;padding:22px 20px}
+  .mod-status{display:none}
+  .mod-body{padding:0 20px 28px}
+  .mod-num{font-size:36px}
+}
+@media(max-width:600px){
+  .ch-grid,.mod-grid-3,.mod-grid-4,.style-grid,.del-grid,.day-grid,.outcome-grid,.mod-grid-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cg"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">AI</div>
+  <div class="hero-badge">Pharma Marketing Intelligence Program · 2025</div>
+  <h1 class="hero-title">AI for<br>Pharma<br>Marketers</h1>
+  <p class="hero-sub">From Daily Marketing Challenges to AI-Powered Systems</p>
+  <p class="hero-promise">
+    This is <em>not</em> a course about learning AI tools individually.<br>
+    It is about building <em>AI-powered marketing systems</em> that solve real business challenges —
+    from content automation and brand positioning to portfolio management and executive presentations.
+  </p>
+  <div class="cta-row">
+    <a href="#modules" class="btn">Explore All Modules</a>
+    <a href="#stack" class="btn btn-ghost">View Tech Stack</a>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-lbl">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- CHALLENGE -->
+<div class="challenge reveal">
+  <div class="ch-grid">
+    <div>
+      <div class="ch-quote">"The future marketer is not the one who searches for more information... it's the one who builds better intelligence systems."</div>
+    </div>
+    <ul class="ch-list">
+      <li>Information overload — no time to track all market updates manually</li>
+      <li>Content creation pressure — 2–5 posts per week with diminishing ideas</li>
+      <li>Weak positioning — brands sound identical with generic claims</li>
+      <li>Portfolio decisions driven by opinion, not structured data</li>
+      <li>Executive presentations built from scratch every cycle</li>
+      <li>AI tools used in isolation — no connected workflow system</li>
+    </ul>
+  </div>
+</div>
+
+<!-- DAY IN THE LIFE -->
+<div class="day-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">00</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">A Day in the Life</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="day-grid reveal">
+      <div class="day-item">
+        <div class="day-time">// 08:00 AM</div>
+        <div class="day-title">Insights & Trends</div>
+        <ul class="day-tasks">
+          <li>Check market updates</li>
+          <li>Scan competitor campaigns</li>
+          <li>Track AI & digital trends</li>
+          <li>Review LinkedIn updates</li>
+        </ul>
+        <div class="day-pain">PAIN: Too much info, no system</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">// 10:00 AM</div>
+        <div class="day-title">Brand Strategy</div>
+        <ul class="day-tasks">
+          <li>Define positioning direction</li>
+          <li>Align messaging frameworks</li>
+          <li>Respond to market shifts</li>
+          <li>Brief agency or team</li>
+        </ul>
+        <div class="day-pain">PAIN: Lack of clarity + time pressure</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">// 01:00 PM</div>
+        <div class="day-title">Campaign Creation</div>
+        <ul class="day-tasks">
+          <li>Build campaign concepts</li>
+          <li>Develop content calendar</li>
+          <li>Coordinate with agencies</li>
+          <li>Review assets & copy</li>
+        </ul>
+        <div class="day-pain">PAIN: Creative fatigue + slow execution</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">// 03:00 PM</div>
+        <div class="day-title">Portfolio Reviews</div>
+        <ul class="day-tasks">
+          <li>Prioritize brand investments</li>
+          <li>Allocate limited budgets</li>
+          <li>Justify decisions to BU</li>
+          <li>Analyze brand performance</li>
+        </ul>
+        <div class="day-pain">PAIN: Subjective decisions + complexity</div>
+      </div>
+      <div class="day-item">
+        <div class="day-time">// 05:00 PM</div>
+        <div class="day-title">Executive Reports</div>
+        <ul class="day-tasks">
+          <li>Prepare director slides</li>
+          <li>Build brand plan decks</li>
+          <li>Structure strategic narrative</li>
+          <li>Visualize data insights</li>
+        </ul>
+        <div class="day-pain">PAIN: Time-consuming, high stakes</div>
+      </div>
+    </div>
+    <div class="insight reveal">
+      <div class="insight-text">"You are expected to be a strategist, analyst, content creator, and presenter — all at the same time, manually."</div>
+      <div class="insight-src">// Core Problem Statement · AI for Pharma Marketers</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE NAV -->
+<div class="mod-nav">
+  <div class="mod-nav-inner">
+    <a href="#mod1" class="mod-nav-item">01 · Content Automation</a>
+    <a href="#mod2" class="mod-nav-item">02 · Positioning Strategy</a>
+    <a href="#mod3" class="mod-nav-item">03 · AI Positioning Engine</a>
+    <a href="#mod4" class="mod-nav-item">04 · GE McKinsey Portfolio</a>
+    <a href="#mod5" class="mod-nav-item">05 · Executive PPT & Brand Plan</a>
+  </div>
+</div>
+
+<!-- MODULES SECTION -->
+<div class="modules-section" id="modules">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Course Modules</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <!-- ============ MODULE 1 ============ -->
+    <div class="module-block open reveal" id="mod1">
+      <button class="mod-trigger" onclick="toggleMod(this)">
+        <div class="mod-num">01</div>
+        <div class="mod-info">
+          <div class="mod-tag">// Module 01 · Automation Layer</div>
+          <div class="mod-name">AI Content & Insights Automation System</div>
+          <div class="mod-desc">Build automated workflows to track trends, monitor competitors, and generate content at scale</div>
+        </div>
+        <div class="mod-status">n8n · Apify · ChatGPT · Claude</div>
+        <div class="mod-arrow">›</div>
+      </button>
+      <div class="mod-body">
+
+        <!-- WHY -->
+        <div class="insight" style="margin-top:32px">
+          <div class="insight-text">"The issue is not lack of information — it is lack of systems."</div>
+          <div class="insight-src">// Module 01 Core Insight</div>
+        </div>
+
+        <!-- OBJECTIVES + DELIVERABLES -->
+        <div class="mod-grid-2">
+          <div class="mc-block">
+            <div class="mc-label">// Objectives</div>
+            <ul class="mc-list">
+              <li>Build automated insight systems that run without manual input</li>
+              <li>Monitor competitor activity continuously and automatically</li>
+              <li>Generate AI-powered content ideas on demand</li>
+              <li>Reduce manual research by 80%+ using connected workflows</li>
+              <li>Create scalable, repeatable marketing intelligence pipelines</li>
+              <li>Build personal brand content system on autopilot</li>
+            </ul>
+          </div>
+          <div class="mc-block highlight">
+            <div class="mc-label">// Deliverables</div>
+            <ul class="mc-list">
+              <li>AI News & Content Automation Engine (Workflow 1)</li>
+              <li>Competitor Intelligence Scanner (Workflow 2)</li>
+              <li>YouTube Insight & Learning Engine (Workflow 3)</li>
+              <li>Automated content pipelines with Telegram delivery</li>
+              <li>Deep analysis engine using Apify + Claude</li>
+              <li>Full marketing intelligence dashboard</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CHALLENGE -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// The Real Challenge — Why Pharma Marketers Need This</div>
+          <div class="mod-grid-3" style="margin:12px 0 0">
+            <div>
+              <div class="mc-title">Personal Branding Pressure</div>
+              <p class="mc-text">Pharma marketers are now expected to build personal brands on LinkedIn alongside managing their brands. Individuals get 5–10x more engagement than corporate pages — yet most have no consistent content system.</p>
+            </div>
+            <div>
+              <div class="mc-title">Information Overload</div>
+              <p class="mc-text">Staying updated on AI trends, competitor campaigns, clinical updates, and market shifts requires monitoring dozens of sources daily — an impossible manual task for busy brand managers.</p>
+            </div>
+            <div>
+              <div class="mc-title">Content Fatigue</div>
+              <p class="mc-text">Generating 2–5 pieces of content per week, staying scientifically grounded, and keeping up with fast-moving AI innovations leads to idea exhaustion without an automated intelligence feed.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARKETING DEFINITIONS -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Marketing Definitions</div>
+          <div class="mod-grid-3" style="margin:12px 0 0">
+            <div>
+              <div class="mc-title" style="font-size:14px">Marketing Intelligence</div>
+              <p class="mc-text">The process of collecting, organizing, and analyzing market information to support strategic decisions. In pharma, this includes competitor monitoring, trend tracking, and scientific updates.</p>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">Marketing Automation</div>
+              <p class="mc-text">Using technology to execute marketing tasks automatically based on predefined rules and workflows, enabling marketers to focus on strategy rather than execution.</p>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">AI Workflow</div>
+              <p class="mc-text">An integrated sequence where data is collected → processed by AI → converted into insights or actions automatically. The marketer defines the rules; the system executes them.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WORKFLOW 1 -->
+        <div class="mc-block highlight" style="margin-bottom:20px">
+          <div class="mc-label">// Framework 1 · AI News & Content Automation Engine</div>
+          <div class="mod-grid-2" style="margin:16px 0">
+            <div>
+              <div class="mc-title">Objective</div>
+              <p class="mc-text" style="margin-bottom:14px">Automatically track AI news, pharma marketing updates, and generate content ideas — delivered daily to Telegram without manual effort.</p>
+              <div class="mc-label">Workflow</div>
+              <div class="wf">
+                <div class="wf-step active">Message Input</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">RSS Feed</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">ChatGPT Agent</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">Telegram</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-label">What the Engine Delivers Daily</div>
+              <ul class="mc-list">
+                <li>AI-curated pharma news summaries (3–5 key stories)</li>
+                <li>Content hooks and post ideas ready to use</li>
+                <li>Trend analysis for LinkedIn thought leadership</li>
+                <li>Competitor activity alerts from RSS monitoring</li>
+                <li>AI tool updates relevant to pharma marketing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- WORKFLOW 2 -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Framework 2 · Competitor Intelligence Engine (Apify + Claude)</div>
+          <div class="mod-grid-2" style="margin:16px 0">
+            <div>
+              <div class="mc-title">Objective</div>
+              <p class="mc-text" style="margin-bottom:14px">Monitor competitor LinkedIn pages, websites, and campaign content automatically. What used to take 2 hours of manual research becomes a 10-minute automated report.</p>
+              <div class="mc-label">Workflow</div>
+              <div class="wf" style="flex-wrap:wrap">
+                <div class="wf-step active">Competitor URL</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">Apify Scraper</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">Claude Analysis</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">Google Sheets</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-label">What Claude Detects & Analyzes</div>
+              <ul class="mc-list">
+                <li>Campaign themes and messaging priorities</li>
+                <li>Emotional vs scientific tone balance</li>
+                <li>Content frequency and engagement patterns</li>
+                <li>Key claims and differentiation angles used</li>
+                <li>Gaps in competitor messaging you can exploit</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-code">Analyze the scraped competitor content and identify:
+- Top 3 messaging themes used this month
+- Emotional tone: scientific / emotional / motivational
+- Differentiators claimed vs evidence provided
+- Strategic gaps and opportunities for our brand
+- Recommended counter-positioning angle
+
+Output in structured table format for marketing strategy review.</div>
+          </div>
+        </div>
+
+        <!-- WORKFLOW 3 -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Framework 3 · YouTube Insight & Learning Engine</div>
+          <div class="mod-grid-2" style="margin:16px 0">
+            <div>
+              <div class="mc-title">Objective</div>
+              <p class="mc-text" style="margin-bottom:14px">Send a topic to your system, get back a structured summary of top YouTube content on that topic — with insights, key themes, and content inspiration extracted automatically.</p>
+              <div class="mc-label">Workflow</div>
+              <div class="wf" style="flex-wrap:wrap">
+                <div class="wf-step active">Topic Message</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">YouTube Search</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">Apify Extract</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">ChatGPT Summary</div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-step active">Telegram</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-label">Engine Output Per Topic</div>
+              <ul class="mc-list">
+                <li>Top 5 videos ranked by engagement and relevance</li>
+                <li>Key insights summary across all videos</li>
+                <li>3–5 content ideas inspired by top performers</li>
+                <li>Identified trends and repeated themes</li>
+                <li>Suggested angles: educational, thought leadership, campaign</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI FRAMEWORKS COMPARISON -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Core AI Frameworks — When to Use What</div>
+          <div class="mod-grid-2" style="margin:16px 0">
+            <div class="mc-block" style="border-color:rgba(242,240,235,.25)">
+              <div class="mc-label">Framework A · Apify + n8n + ChatGPT</div>
+              <div class="mc-title">Automation Pipeline</div>
+              <p class="mc-text" style="margin-bottom:12px">Best for continuous, real-time execution. Use when you need fast content generation, scheduled workflows, and instant delivery at scale.</p>
+              <div class="wf">
+                <div class="wf-step">Apify</div><div class="wf-arrow">→</div>
+                <div class="wf-step">n8n</div><div class="wf-arrow">→</div>
+                <div class="wf-step">ChatGPT</div>
+              </div>
+              <ul class="mc-list" style="margin-top:10px">
+                <li>Speed: High — real-time output</li>
+                <li>Use case: Content generation, news feeds</li>
+                <li>Strength: Scale and automation</li>
+              </ul>
+            </div>
+            <div class="mc-block" style="border-color:rgba(242,240,235,.25)">
+              <div class="mc-label">Framework B · Apify + Claude</div>
+              <div class="mc-title">Deep Analysis Engine</div>
+              <p class="mc-text" style="margin-bottom:12px">Best for strategic depth. Use when you need long-context reasoning, pattern recognition, and actionable strategic interpretation of complex data.</p>
+              <div class="wf">
+                <div class="wf-step">Apify</div><div class="wf-arrow">→</div>
+                <div class="wf-step">Claude</div>
+              </div>
+              <ul class="mc-list" style="margin-top:10px">
+                <li>Depth: High — strategic reasoning</li>
+                <li>Use case: Competitor deep dives, portfolio analysis</li>
+                <li>Strength: Nuanced, executive-grade output</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEFORE AFTER -->
+        <div class="mc-label">// Transformation: Before vs After This Module</div>
+        <div class="ba-grid" style="margin-top:12px">
+          <div class="ba-side before">
+            <div class="ba-label">// Before</div>
+            <ul class="mc-list">
+              <li>Manual searching across 10+ websites daily</li>
+              <li>2–3 hours per week on competitor monitoring</li>
+              <li>Content ideas from memory and guesswork</li>
+              <li>Missed trends discovered days late</li>
+              <li>Scattered information in browser bookmarks</li>
+            </ul>
+          </div>
+          <div class="ba-mid">→</div>
+          <div class="ba-side after">
+            <div class="ba-label">// After</div>
+            <ul class="mc-list">
+              <li>Automated intelligence delivered to Telegram daily</li>
+              <li>Competitor scanning runs on schedule, zero manual effort</li>
+              <li>AI-generated content ideas every morning</li>
+              <li>Real-time trend alerts as they happen</li>
+              <li>Structured knowledge base in Google Sheets</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tools-row" style="margin-top:20px">
+          <div class="mc-label" style="width:100%;margin-bottom:8px">// Tools Used in This Module</div>
+          <span class="tool-chip primary">n8n</span><span class="tool-chip primary">Apify</span><span class="tool-chip primary">ChatGPT</span><span class="tool-chip primary">Claude</span><span class="tool-chip">Telegram</span><span class="tool-chip">Google Sheets</span><span class="tool-chip">NotebookLM</span><span class="tool-chip">Tavily</span><span class="tool-chip">Perplexity</span><span class="tool-chip">Airtable</span><span class="tool-chip">Notion</span><span class="tool-chip">Feedly</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ MODULE 2 ============ -->
+    <div class="module-block reveal" id="mod2">
+      <button class="mod-trigger" onclick="toggleMod(this)">
+        <div class="mod-num">02</div>
+        <div class="mod-info">
+          <div class="mod-tag">// Module 02 · Strategy Layer</div>
+          <div class="mod-name">AI-Powered Brand Positioning Strategy</div>
+          <div class="mod-desc">Build clear, differentiated, impactful positioning using AI-powered strategic frameworks</div>
+        </div>
+        <div class="mod-status">ChatGPT · Claude · NotebookLM</div>
+        <div class="mod-arrow">›</div>
+      </button>
+      <div class="mod-body">
+
+        <div class="insight" style="margin-top:32px">
+          <div class="insight-text">"If you don't position your brand clearly... the market will position it for you."</div>
+          <div class="insight-src">// Module 02 Core Insight</div>
+        </div>
+
+        <div class="mod-grid-2">
+          <div class="mc-block">
+            <div class="mc-label">// Objectives</div>
+            <ul class="mc-list">
+              <li>Understand positioning fundamentals and why they matter in pharma</li>
+              <li>Build professional, differentiated positioning statements</li>
+              <li>Create messaging pillars aligned with clinical evidence</li>
+              <li>Develop value propositions for different HCP segments</li>
+              <li>Apply different positioning styles to the same product</li>
+              <li>Use AI to accelerate the entire positioning process</li>
+            </ul>
+          </div>
+          <div class="mc-block highlight">
+            <div class="mc-label">// Deliverables</div>
+            <ul class="mc-list">
+              <li>Complete brand positioning statement (gold standard formula)</li>
+              <li>3 positioning territories (strategic options explored)</li>
+              <li>Messaging pillars (3–4 core themes)</li>
+              <li>Reasons to Believe (RTBs) — clinical proof points</li>
+              <li>Brand personality framework per style</li>
+              <li>Campaign directions and tagline options</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CHALLENGE -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// The Real Challenge</div>
+          <div class="mod-grid-3" style="margin:12px 0 0">
+            <div>
+              <div class="mc-title">Competitive Similarity</div>
+              <p class="mc-text">Most pharma brands communicate identical messages: "superior efficacy," "improved outcomes," "better tolerability." When everyone says the same thing, differentiation collapses and physicians choose on price.</p>
+            </div>
+            <div>
+              <div class="mc-title">Science-to-Story Gap</div>
+              <p class="mc-text">Clinical data exists but translating mechanism of action, endpoint data, and safety profiles into compelling, memorable strategic messaging is a skill most marketers struggle with under time pressure.</p>
+            </div>
+            <div>
+              <div class="mc-title">Time Constraint</div>
+              <p class="mc-text">Traditional positioning development takes 2–5 days with workshops, agency briefs, and rounds of revisions. Brand managers rarely have this luxury — AI compresses it to under one hour.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARKETING DEFINITIONS -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Marketing Definitions</div>
+          <div class="mod-grid-2" style="margin:12px 0 0">
+            <div>
+              <div class="mc-title" style="font-size:14px">What is Positioning?</div>
+              <p class="mc-text">The strategic process of defining how a brand is perceived in the mind of the target audience relative to competitors. Not what you sell — but what you mean to the physician or patient.</p>
+              <div style="margin-top:14px">
+                <div class="mc-title" style="font-size:14px">Positioning Statement Formula</div>
+                <div class="prompt-box">
+                  <div class="prompt-code">"For [target audience], [brand] is the [category/frame of reference] that [unique benefit], because [reason to believe], unlike [competitor] which [limitation]."</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">Types of Positioning in Pharma</div>
+              <ul class="mc-list" style="margin-top:8px">
+                <li>Efficacy-Based — superior clinical outcomes vs standard of care</li>
+                <li>Safety-Based — better tolerability and fewer adverse events</li>
+                <li>Convenience-Based — dosing frequency, adherence support</li>
+                <li>Patient-Centric — quality of life, disease burden reduction</li>
+                <li>Innovation-Based — novel mechanism of action</li>
+                <li>Access-Based — reimbursement status, cost-effectiveness</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSITIONING STYLES -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Positioning Styles Framework — The Key Innovation</div>
+          <p class="mc-text" style="margin-bottom:16px">The same scientific product can be expressed in radically different strategic tones depending on channel, audience, and campaign objective. This framework lets you adapt instantly.</p>
+          <div class="style-grid">
+            <div class="style-card">
+              <div class="style-icon">Rx</div>
+              <div class="style-name">Pharma Style</div>
+              <ul class="style-attrs">
+                <li>Scientific, evidence-based</li>
+                <li>Clinical language precision</li>
+                <li>Efficacy + safety focus</li>
+                <li>Professional credibility</li>
+                <li>Best for: HCP detailing decks</li>
+              </ul>
+            </div>
+            <div class="style-card">
+              <div class="style-icon">◻</div>
+              <div class="style-name">Apple Style</div>
+              <ul class="style-attrs">
+                <li>Minimal, clean, premium</li>
+                <li>Short, powerful wording</li>
+                <li>Simplicity = innovation</li>
+                <li>Identity-driven narrative</li>
+                <li>Best for: Premium launches</li>
+              </ul>
+            </div>
+            <div class="style-card">
+              <div class="style-icon">♡</div>
+              <div class="style-name">Coca-Cola Style</div>
+              <ul class="style-attrs">
+                <li>Emotional, human, warm</li>
+                <li>Life moments & feelings</li>
+                <li>Relatable storytelling</li>
+                <li>Patient-centric voice</li>
+                <li>Best for: Patient awareness</li>
+              </ul>
+            </div>
+            <div class="style-card">
+              <div class="style-icon">▶</div>
+              <div class="style-name">Nike Style</div>
+              <ul class="style-attrs">
+                <li>Bold, energetic, action</li>
+                <li>Overcoming challenges</li>
+                <li>Motivational strong verbs</li>
+                <li>Behavior-change driver</li>
+                <li>Best for: Awareness campaigns</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPLE CASE STUDY -->
+        <div class="mc-block highlight" style="margin-bottom:20px">
+          <div class="mc-label">// Case Study · How Apple Mastered Positioning</div>
+          <div class="mc-title" style="margin-bottom:16px">The Competitive Landscape Apple Disrupted</div>
+
+          <div class="mc-label">Competitor Mindset (Pre-Apple Dominance)</div>
+          <div class="case-grid" style="margin-bottom:20px">
+            <div class="case-side before">
+              <div class="case-label">// What Competitors Said</div>
+              <ul class="mc-list">
+                <li>Microsoft: "More compatibility, more productivity"</li>
+                <li>Dell: "Build your own, customize your specs"</li>
+                <li>HP: "Reliable technology for every budget"</li>
+                <li>IBM: "Enterprise power and processing speed"</li>
+              </ul>
+              <div style="margin-top:14px;font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(242,240,235,.3);letter-spacing:.15em">FOCUS: Specs → RAM → Speed → Price</div>
+            </div>
+            <div class="case-side after">
+              <div class="case-label">// What Apple Said Instead</div>
+              <ul class="mc-list">
+                <li>"Think Different" — positioned the user, not the product</li>
+                <li>Simplicity as competitive advantage over complexity</li>
+                <li>Technology should be human, elegant, intuitive</li>
+                <li>Users are creators and innovators — identity play</li>
+              </ul>
+              <div style="margin-top:14px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--mid);letter-spacing:.15em">FOCUS: Meaning → Identity → Experience → Emotion</div>
+            </div>
+          </div>
+
+          <div class="mc-label">Dimension-by-Dimension Comparison</div>
+          <div style="border:1px solid var(--border);margin-bottom:16px">
+            <div class="comp-row">
+              <div class="comp-dim">FOCUS</div>
+              <div class="comp-val bad">Technical specifications</div>
+              <div class="comp-val good">User experience & identity</div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-dim">LANGUAGE</div>
+              <div class="comp-val bad">Technical jargon, specs</div>
+              <div class="comp-val good">Simple, human, powerful</div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-dim">VALUE</div>
+              <div class="comp-val bad">Functional features only</div>
+              <div class="comp-val good">Emotional + functional</div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-dim">USER ROLE</div>
+              <div class="comp-val bad">Buyer of hardware</div>
+              <div class="comp-val good">Creative, innovator, thinker</div>
+            </div>
+            <div class="comp-row">
+              <div class="comp-dim">PRODUCT QUALITY</div>
+              <div class="comp-val bad">Sometimes technically superior</div>
+              <div class="comp-val good">Not always — but perceived as best</div>
+            </div>
+          </div>
+
+          <div class="mod-grid-3">
+            <div>
+              <div class="mc-label">// Key Lesson for Pharma</div>
+              <ul class="mc-list">
+                <li>Differentiation is not always clinical — it can be perception-based</li>
+                <li>Clear, consistent messaging wins over complex data dumps</li>
+                <li>Position the physician's identity, not just your molecule</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mc-label">// Apple's Positioning Statement (Reconstructed)</div>
+              <div class="prompt-box">
+                <div class="prompt-code">"For creative professionals who want intuitive technology, Apple delivers a seamless premium experience, because of design-driven innovation and integrated ecosystem, unlike complex competitors which demand technical expertise."</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-label">// The Pharma Translation</div>
+              <ul class="mc-list">
+                <li>Many pharma brands behave like old PC companies — same claims</li>
+                <li>Opportunity: own a clear perceptual space</li>
+                <li>You don't need a better molecule — you need clearer meaning</li>
+                <li>"Great brands are remembered because they stand for something clear"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- STRATEGIC SHIFT -->
+        <div class="ba-grid">
+          <div class="ba-side before">
+            <div class="ba-label">// Weak Positioning</div>
+            <ul class="mc-list">
+              <li>Generic: "Effective treatment for hypertension"</li>
+              <li>Feature-focused: "Dual mechanism of action"</li>
+              <li>Competitor copy: "Proven efficacy in clinical trials"</li>
+              <li>No emotional layer, no differentiation</li>
+            </ul>
+          </div>
+          <div class="ba-mid">→</div>
+          <div class="ba-side after">
+            <div class="ba-label">// Strong Positioning</div>
+            <ul class="mc-list">
+              <li>Clear: "For cardiologists treating resistant hypertension, Brand X is the only ARB that delivers ≥20mmHg reduction within 2 weeks"</li>
+              <li>Evidence-anchored with Phase III citation</li>
+              <li>Differentiated from ACE inhibitors on speed of action</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tools-row" style="margin-top:20px">
+          <div class="mc-label" style="width:100%;margin-bottom:8px">// Tools Used</div>
+          <span class="tool-chip primary">ChatGPT</span><span class="tool-chip primary">Claude</span><span class="tool-chip">NotebookLM</span><span class="tool-chip">Google Sheets</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ MODULE 3 ============ -->
+    <div class="module-block reveal" id="mod3">
+      <button class="mod-trigger" onclick="toggleMod(this)">
+        <div class="mod-num">03</div>
+        <div class="mod-info">
+          <div class="mod-tag">// Module 03 · AI Engine</div>
+          <div class="mod-name">AI Positioning Engine — Structured Prompt System</div>
+          <div class="mod-desc">Build a standardized AI system that generates complete positioning frameworks in minutes</div>
+        </div>
+        <div class="mod-status">Claude · ChatGPT · Lovable · Vercel</div>
+        <div class="mod-arrow">›</div>
+      </button>
+      <div class="mod-body">
+
+        <div class="insight" style="margin-top:32px">
+          <div class="insight-text">"You didn't just build a prompt — you built a Positioning Operating System for Pharma Brands."</div>
+          <div class="insight-src">// Module 03 Core Insight</div>
+        </div>
+
+        <div class="mod-grid-2">
+          <div class="mc-block">
+            <div class="mc-label">// Objectives</div>
+            <ul class="mc-list">
+              <li>Build a standardized AI system for generating complete positioning outputs</li>
+              <li>Apply different communication styles to the same product instantly</li>
+              <li>Create 7 strategic assets from one structured prompt</li>
+              <li>Standardize positioning quality across brands and markets</li>
+              <li>Deploy the engine as a web tool using Lovable or Vercel</li>
+              <li>Build a repeatable, team-shareable positioning workflow</li>
+            </ul>
+          </div>
+          <div class="mc-block highlight">
+            <div class="mc-label">// Complete Engine Output (7 Assets)</div>
+            <ul class="mc-list">
+              <li>Core Positioning Statement (gold standard formula)</li>
+              <li>Value Proposition — Functional + Emotional + Differentiation</li>
+              <li>Messaging Pillars (3–4 strategic themes)</li>
+              <li>Reasons to Believe — 3–5 clinical proof points</li>
+              <li>Brand Personality — tone, voice, expression</li>
+              <li>Tagline Options (3 style-aligned options)</li>
+              <li>Short Promotional Copy — campaign-ready 2–3 lines</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ENGINE INPUTS -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Engine Input Layer — What the User Provides</div>
+          <div class="mod-grid-3" style="margin:12px 0 0">
+            <div class="mc-block">
+              <div class="mc-label">Required Inputs</div>
+              <ul class="mc-list">
+                <li>Product (drug name)</li>
+                <li>Category (therapeutic area)</li>
+                <li>Competitor (main comparator)</li>
+                <li>Target audience (HCPs / patients)</li>
+                <li>Core problem being solved</li>
+                <li>Country / market</li>
+                <li>Style: Pharma / Apple / Coca-Cola / Nike</li>
+              </ul>
+            </div>
+            <div class="mc-block">
+              <div class="mc-label">Processing Logic</div>
+              <ul class="mc-list">
+                <li>Style engine applies tone across ALL 7 outputs</li>
+                <li>Scientific integrity layer validates claims</li>
+                <li>Competitive differentiation check built in</li>
+                <li>Compliance-safe language enforced</li>
+                <li>No style mixing — strict output consistency</li>
+              </ul>
+            </div>
+            <div class="mc-block">
+              <div class="mc-label">Efficiency Impact</div>
+              <div class="mat-wrap">
+                <table class="mat-table">
+                  <tr><th>Task</th><th>Traditional</th><th>AI Engine</th></tr>
+                  <tr><td>Full Positioning</td><td>3–7 days</td><td class="cell-inv">15 min</td></tr>
+                  <tr><td>Messaging Framework</td><td>2 days</td><td class="cell-inv">&lt; 10 min</td></tr>
+                  <tr><td>Multi-market adapt</td><td>1 week</td><td class="cell-inv">30 min</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MASTER PROMPT -->
+        <div class="mc-block highlight" style="margin-bottom:20px">
+          <div class="mc-label">// The Master Positioning Prompt — Ready to Use & Customize</div>
+          <div class="prompt-box">
+            <div class="prompt-code">You are a senior pharmaceutical marketing strategist and brand positioning expert.
+
+Generate a complete, high-quality positioning strategy based on the inputs provided.
+
+---
+INPUTS:
+- Product: [DRUG NAME]
+- Category: [THERAPEUTIC AREA]
+- Competitor: [MAIN COMPARATOR]
+- Target Audience: [HCPs / Patients / Pharmacists]
+- Core Problem: [UNMET NEED OR CHALLENGE]
+- Country/Market: [COUNTRY]
+- Style: [Pharma / Apple / Coca-Cola / Nike]
+
+---
+STYLE RULES (STRICTLY APPLY ACROSS ALL OUTPUTS):
+- Pharma: Scientific, evidence-based, clinical language, professional tone
+- Apple: Minimal, elegant, simple, premium, identity-driven
+- Coca-Cola: Emotional, human, warm, relatable, life-moment focused
+- Nike: Bold, action-oriented, motivational, strong verbs, challenge-focused
+
+---
+OUTPUT STRUCTURE (GENERATE ALL 7):
+1) CORE POSITIONING STATEMENT
+   "For [target], [product] is the [category] that [benefit], because [RTB], unlike [competitor] which [limitation]."
+
+2) VALUE PROPOSITION
+   - Functional value
+   - Emotional value
+   - Differentiation vs competitor
+
+3) MESSAGING PILLARS (3–4)
+   - Title + short explanation each
+
+4) REASONS TO BELIEVE (3–5)
+   - Clinical benefits, MOA, evidence, outcomes
+
+5) BRAND PERSONALITY
+   - Tone, voice, expression (strictly per selected style)
+
+6) TAGLINE OPTIONS (3)
+   - Aligned with selected style only
+
+7) SHORT PROMOTIONAL COPY
+   - 2–3 lines, campaign-ready, style-consistent
+
+---
+RULES:
+- STRICTLY follow selected style across ALL sections
+- DO NOT mix styles
+- Avoid generic language — every claim must be specific
+- Ensure clear differentiation vs named competitor
+- Output must be structured, executive-level, presentation-ready</div>
+          </div>
+        </div>
+
+        <!-- SYSTEM ARCHITECTURE -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// System Architecture — Full Engine Flow</div>
+          <div class="wf" style="flex-wrap:wrap;margin:16px 0">
+            <div class="wf-step active">User Inputs (7 fields)</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step active">Style Engine</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step active">Claude Processing</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step active">7 Strategic Outputs</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step active">Deployed Tool (Lovable/Vercel)</div>
+          </div>
+          <div class="mod-grid-2" style="margin-top:16px">
+            <div>
+              <div class="mc-label">// Deployment: Lovable (No-Code)</div>
+              <ul class="mc-list">
+                <li>Build the input form as a web interface — no coding required</li>
+                <li>Connect to Claude API for processing</li>
+                <li>Share with team or clients instantly via URL</li>
+                <li>Best for: Quick deployment, internal tools</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mc-label">// Deployment: Vercel (Developer)</div>
+              <ul class="mc-list">
+                <li>Deploy as a full web application with custom frontend</li>
+                <li>Connect Claude API with authentication</li>
+                <li>Custom branding, domain, and advanced logic</li>
+                <li>Best for: Client-facing tools, permanent deployment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAMPLE USE CASE -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Example Use Case — Same Product, Two Styles</div>
+          <div class="case-grid">
+            <div class="case-side">
+              <div class="case-label">// Nike Style — GLP-1 Agonist</div>
+              <ul class="mc-list">
+                <li><strong>Positioning:</strong> "For patients battling type 2 diabetes, BrandX is the once-weekly fighter that helps you take control of your weight and your life."</li>
+                <li><strong>Tagline:</strong> "Don't just manage it. Conquer it."</li>
+                <li><strong>Copy:</strong> "Every injection is a step forward. Every week, a new battle won."</li>
+              </ul>
+            </div>
+            <div class="case-side" style="border-color:rgba(242,240,235,.25)">
+              <div class="case-label">// Pharma Style — Same GLP-1 Agonist</div>
+              <ul class="mc-list">
+                <li><strong>Positioning:</strong> "For endocrinologists treating obese T2D patients, BrandX delivers superior HbA1c reduction and weight loss via selective GLP-1 receptor agonism, backed by SUSTAIN-6 evidence."</li>
+                <li><strong>Tagline:</strong> "Clinically proven. Metabolically transformative."</li>
+                <li><strong>Copy:</strong> "Phase III data: 1.5% HbA1c reduction, 4.5kg weight loss vs placebo at 26 weeks."</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-row" style="margin-top:16px">
+          <div class="mc-label" style="width:100%;margin-bottom:8px">// Tools Used</div>
+          <span class="tool-chip primary">Claude</span><span class="tool-chip primary">ChatGPT</span><span class="tool-chip primary">Lovable</span><span class="tool-chip primary">Vercel</span><span class="tool-chip">NotebookLM</span><span class="tool-chip">Google Sheets</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ MODULE 4 ============ -->
+    <div class="module-block reveal" id="mod4">
+      <button class="mod-trigger" onclick="toggleMod(this)">
+        <div class="mod-num">04</div>
+        <div class="mod-info">
+          <div class="mod-tag">// Module 04 · Portfolio Intelligence</div>
+          <div class="mod-name">GE McKinsey Portfolio Engine</div>
+          <div class="mod-desc">Master portfolio strategy science and build an AI engine for data-driven investment decisions</div>
+        </div>
+        <div class="mod-status">Claude · Excel · ChatGPT · Lovable</div>
+        <div class="mod-arrow">›</div>
+      </button>
+      <div class="mod-body">
+
+        <div class="insight" style="margin-top:32px">
+          <div class="insight-text">"Not every brand deserves the same level of investment. The matrix doesn't lie — opinions do."</div>
+          <div class="insight-src">// Module 04 Core Insight</div>
+        </div>
+
+        <div class="mod-grid-2">
+          <div class="mc-block">
+            <div class="mc-label">// Objectives</div>
+            <ul class="mc-list">
+              <li>Understand the GE McKinsey Matrix history, purpose, and logic</li>
+              <li>Evaluate brands using Market Attractiveness & Competitive Strength</li>
+              <li>Apply weighted scoring models (qualitative and data-driven)</li>
+              <li>Classify brands into Invest / Selectivity / Harvest zones</li>
+              <li>Detect portfolio shape and identify strategic gaps</li>
+              <li>Use a Claude-powered AI engine to automate the entire process</li>
+            </ul>
+          </div>
+          <div class="mc-block highlight">
+            <div class="mc-label">// Deliverables</div>
+            <ul class="mc-list">
+              <li>Complete GE McKinsey 9-box matrix for full portfolio</li>
+              <li>Weighted scoring model (Excel or data-input)</li>
+              <li>Brand classification with strategic rationale</li>
+              <li>Portfolio shape analysis (Balanced / Launch-heavy / Mature)</li>
+              <li>AI-generated strategic recommendations per brand</li>
+              <li>Resource allocation and investment priority plan</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- HISTORY & WHY -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// History & Purpose — Why the GE McKinsey Matrix Exists</div>
+          <div class="mod-grid-3" style="margin:12px 0 0">
+            <div>
+              <div class="mc-title" style="font-size:14px">Origin</div>
+              <p class="mc-text">Developed by McKinsey & Company for General Electric in the 1970s to solve a specific problem: GE had 150+ strategic business units. How do you rationally allocate limited capital across all of them without gut instinct driving decisions?</p>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">The Problem It Solves</div>
+              <p class="mc-text">Traditional portfolio decisions relied on sales volume alone — a strong brand in a dying market gets the same investment as a weak brand in a high-growth market. The matrix adds external context (market) to internal reality (strength).</p>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">Why Pharma Needs It</div>
+              <p class="mc-text">Brand managers manage 3–12 products. Every budget cycle involves trade-offs. Without a structured framework, decisions are political. With GE McKinsey, investment logic becomes defensible, objective, and data-driven.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE MATRIX -->
+        <div class="mc-block highlight" style="margin-bottom:20px">
+          <div class="mc-label">// The 9-Box Matrix — Structure & Strategy Logic</div>
+          <div class="mod-grid-2" style="margin:16px 0">
+            <div>
+              <div class="mc-label">Market Attractiveness (Y-Axis) — External Factors</div>
+              <ul class="mc-list" style="margin-bottom:16px">
+                <li>Market size — total revenue potential</li>
+                <li>Growth rate — annual % market expansion</li>
+                <li>Profitability — margin potential</li>
+                <li>Unmet medical need — gap your brand can fill</li>
+                <li>Competitive intensity — reverse scored (less competition = higher score)</li>
+              </ul>
+              <div class="mc-label">Competitive Strength (X-Axis) — Internal Factors</div>
+              <ul class="mc-list">
+                <li>Market share — your % of total market</li>
+                <li>Clinical differentiation — evidence of superiority</li>
+                <li>Brand equity — physician awareness and preference</li>
+                <li>Access & reimbursement — formulary position</li>
+                <li>Promotion effectiveness — share of voice and reach</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mc-label" style="margin-bottom:12px">The 9-Box Grid</div>
+              <div class="ge-visual">
+                <div class="ge-corner"></div>
+                <div class="ge-header">Low</div>
+                <div class="ge-header">Medium</div>
+                <div class="ge-header">High →</div>
+
+                <div class="ge-header" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px">High ↑</div>
+                <div class="ge-cell ge-sel">Build</div>
+                <div class="ge-cell ge-inv">Invest</div>
+                <div class="ge-cell ge-inv">Invest</div>
+
+                <div class="ge-header" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px">Med</div>
+                <div class="ge-cell ge-har">Harvest</div>
+                <div class="ge-cell ge-sel">Selective</div>
+                <div class="ge-cell ge-inv">Invest</div>
+
+                <div class="ge-header" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px">Low</div>
+                <div class="ge-cell ge-har">Harvest</div>
+                <div class="ge-cell ge-har">Harvest</div>
+                <div class="ge-cell ge-sel">Selective</div>
+              </div>
+              <div style="margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:.12em">Y = Market Attractiveness · X = Competitive Strength</div>
+            </div>
+          </div>
+          <div class="mod-grid-3" style="margin-top:16px">
+            <div class="mc-block" style="border-color:rgba(242,240,235,.25)">
+              <div class="mc-label" style="color:var(--paper)">🟢 Invest / Grow</div>
+              <ul class="mc-list">
+                <li>Allocate aggressively — full resource support</li>
+                <li>Expand market share, accelerate growth</li>
+                <li>New launches in attractive markets belong here</li>
+              </ul>
+            </div>
+            <div class="mc-block">
+              <div class="mc-label">🟡 Selectivity</div>
+              <ul class="mc-list">
+                <li>Controlled, focused investment only</li>
+                <li>Target specific HCP segments or geographies</li>
+                <li>Optimize ROI rather than grow spend</li>
+              </ul>
+            </div>
+            <div class="mc-block" style="opacity:.6">
+              <div class="mc-label">🔴 Harvest / Divest</div>
+              <ul class="mc-list">
+                <li>Minimize investment, maximize short-term return</li>
+                <li>Milk profitability before exit</li>
+                <li>Do NOT be distracted by legacy brand attachment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCORING SYSTEM -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Scoring System — Two Input Modes</div>
+          <div class="mod-grid-2" style="margin:16px 0">
+            <div class="mc-block" style="border-color:rgba(242,240,235,.25)">
+              <div class="mc-label">Mode A · Numerical Scale (1–5)</div>
+              <div class="mc-title" style="font-size:14px;margin-bottom:10px">Fast, Workshop-Friendly</div>
+              <div class="mat-wrap">
+                <table class="mat-table">
+                  <tr><th>Score</th><th>Market Size</th><th>Growth Rate</th><th>Market Share</th></tr>
+                  <tr><td>1</td><td>&lt; $50M</td><td>Declining</td><td>&lt; 5%</td></tr>
+                  <tr><td>2</td><td>$50–150M</td><td>0–3%</td><td>5–10%</td></tr>
+                  <tr><td>3</td><td>$150–300M</td><td>3–7%</td><td>10–20%</td></tr>
+                  <tr><td>4</td><td>$300–600M</td><td>7–12%</td><td>20–35%</td></tr>
+                  <tr><td class="cell-inv">5</td><td class="cell-inv">&gt; $600M</td><td class="cell-inv">&gt; 12%</td><td class="cell-inv">&gt; 35%</td></tr>
+                </table>
+              </div>
+              <p class="mc-text" style="margin-top:10px;font-size:11px">⚠️ Score based on absolute market benchmarks — not just relative comparison between your own brands. A strong brand in a small market does not get a 5.</p>
+            </div>
+            <div class="mc-block" style="border-color:rgba(242,240,235,.25)">
+              <div class="mc-label">Mode B · Real Data (AI-Normalized)</div>
+              <div class="mc-title" style="font-size:14px;margin-bottom:10px">Precise, Business Review Grade</div>
+              <ul class="mc-list">
+                <li>Input actual % figures, revenue, number of competitors</li>
+                <li>Claude AI normalizes all inputs to 1–5 scale automatically</li>
+                <li>Shows normalized scores transparently before analysis</li>
+                <li>Adjusts for country-specific market context</li>
+                <li>Eliminates scoring bias — data drives the position</li>
+              </ul>
+              <div class="prompt-box" style="margin-top:12px">
+                <div class="prompt-code">Mode: Real Data
+
+Market Size: 420M EGP
+Market Growth: 9.5%
+Profit Margin: 31%
+Unmet Need: High
+Competitors: 4
+
+Market Share: 22%
+Clinical Advantage: High
+Brand Awareness: 71%
+Access: 85% coverage</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEIGHTED SCORING -->
+          <div class="mc-label">// Weighting Logic — How to Calculate Each Dimension Score</div>
+          <div class="mod-grid-2" style="margin:12px 0">
+            <div>
+              <div class="mc-label">Market Attractiveness Weights</div>
+              <div class="mat-wrap">
+                <table class="mat-table">
+                  <tr><th>Factor</th><th>Weight</th><th>Example Score</th><th>Weighted</th></tr>
+                  <tr><td>Market Growth</td><td>25%</td><td>4</td><td>1.00</td></tr>
+                  <tr><td>Market Size</td><td>20%</td><td>5</td><td>1.00</td></tr>
+                  <tr><td>Profitability</td><td>20%</td><td>3</td><td>0.60</td></tr>
+                  <tr><td>Unmet Need</td><td>20%</td><td>4</td><td>0.80</td></tr>
+                  <tr><td>Competition*</td><td>15%</td><td>3</td><td>0.45</td></tr>
+                  <tr><td class="cell-inv" colspan="3">Total Attractiveness Score</td><td class="cell-inv">3.85</td></tr>
+                </table>
+              </div>
+              <p class="mc-text" style="margin-top:6px;font-size:10px">* Competition is reverse-scored: more competitors = lower attractiveness</p>
+            </div>
+            <div>
+              <div class="mc-label">Competitive Strength Weights</div>
+              <div class="mat-wrap">
+                <table class="mat-table">
+                  <tr><th>Factor</th><th>Weight</th><th>Example Score</th><th>Weighted</th></tr>
+                  <tr><td>Market Share</td><td>25%</td><td>3</td><td>0.75</td></tr>
+                  <tr><td>Clinical Diff.</td><td>25%</td><td>4</td><td>1.00</td></tr>
+                  <tr><td>Access</td><td>20%</td><td>4</td><td>0.80</td></tr>
+                  <tr><td>Brand Equity</td><td>15%</td><td>3</td><td>0.45</td></tr>
+                  <tr><td>Promotion Eff.</td><td>15%</td><td>3</td><td>0.45</td></tr>
+                  <tr><td class="cell-inv" colspan="3">Total Strength Score</td><td class="cell-inv">3.45</td></tr>
+                </table>
+              </div>
+              <p class="mc-text" style="margin-top:6px;font-size:10px">Result: Attractiveness 3.85 (High) + Strength 3.45 (Medium) → INVEST ZONE</p>
+            </div>
+          </div>
+          <div class="insight">
+            <div class="insight-text" style="font-size:clamp(14px,2vw,20px)">"Do NOT combine dimensions into one final score. GE McKinsey is a 2D decision model — both axes must stand independently. Position is the intersection, not the average."</div>
+          </div>
+        </div>
+
+        <!-- NEW LAUNCH INSIGHT -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Critical Insight — New Launches in the Matrix</div>
+          <div class="mod-grid-2" style="margin:12px 0">
+            <div>
+              <p class="mc-text" style="margin-bottom:12px">New launches almost always start with: High Market Attractiveness + Low Competitive Strength. This is NOT a reason to under-invest — it is a mandate to invest aggressively to build position.</p>
+              <ul class="mc-list">
+                <li>High attractiveness + Low strength = "Build Strategy" — invest to grow</li>
+                <li>Do NOT confuse low current strength with low future potential</li>
+                <li>The matrix shows where you ARE — strategy decides where you GO</li>
+                <li>Early-stage brands need resource support to move right on the X-axis</li>
+              </ul>
+            </div>
+            <div class="mc-block" style="border-color:rgba(242,240,235,.25)">
+              <div class="mc-label">Portfolio Shape Detection</div>
+              <ul class="mc-list">
+                <li><strong>Balanced:</strong> Stars + Builders + Cash generators distributed</li>
+                <li><strong>Launch-heavy:</strong> Many High attract + Low strength — invest now</li>
+                <li><strong>Mature:</strong> Strong brands in low/medium markets — harvest period</li>
+                <li><strong>Weak:</strong> No strong brands anywhere — strategic failure signal</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI ENGINE -->
+        <div class="mc-block highlight" style="margin-bottom:20px">
+          <div class="mc-label">// The AI Portfolio Engine — Claude-Powered System</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-n">01</div>
+              <div class="step-content">
+                <div class="step-title">Mode Selection — User Chooses Input Type</div>
+                <div class="step-desc">System presents two buttons: Numerical Score (1–5 scale) or Real Data (actual figures). Users must select before proceeding — prevents mixing input types which breaks scoring logic.</div>
+                <div class="step-tools"><span class="step-tool">Claude UI</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">02</div>
+              <div class="step-content">
+                <div class="step-title">Input Collection & Validation</div>
+                <div class="step-desc">System collects 10 data points per brand across both dimensions. Built-in validation: rejects mixed-mode inputs, flags out-of-range values, and requests clarification before processing begins.</div>
+                <div class="step-tools"><span class="step-tool">Validation Layer</span><span class="step-tool">Error Prevention</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">03</div>
+              <div class="step-content">
+                <div class="step-title">AI Normalization (Real Data Mode Only)</div>
+                <div class="step-desc">Claude converts all raw inputs into standardized 1–5 scores using pharma-specific benchmarks, adjusted for market context (Egypt, GCC, Global). Shows normalized scores transparently before analysis.</div>
+                <div class="step-tools"><span class="step-tool">Claude AI</span><span class="step-tool">Pharma Benchmarks</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">04</div>
+              <div class="step-content">
+                <div class="step-title">Weighted Scoring & Matrix Classification</div>
+                <div class="step-desc">Calculates weighted averages for both dimensions per brand. Classifies each into the 9-box grid. Assigns strategic zone: Invest / Selectivity / Harvest. Detects overall portfolio shape.</div>
+                <div class="step-tools"><span class="step-tool">GE Logic Engine</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">05</div>
+              <div class="step-content">
+                <div class="step-title">Strategic Output Generation</div>
+                <div class="step-desc">Produces: Portfolio Summary Table · Brand-Level Insights · Opportunities & Risks per brand · Portfolio-level shape analysis · Investment allocation recommendations · Resource prioritization guidance.</div>
+                <div class="step-tools"><span class="step-tool">Claude Strategy</span><span class="step-tool">Executive Output</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-row">
+          <div class="mc-label" style="width:100%;margin-bottom:8px">// Tools Used</div>
+          <span class="tool-chip primary">Claude</span><span class="tool-chip primary">ChatGPT</span><span class="tool-chip primary">Microsoft Excel</span><span class="tool-chip">Google Sheets</span><span class="tool-chip">Lovable</span><span class="tool-chip">Vercel</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ MODULE 5 ============ -->
+    <div class="module-block reveal" id="mod5">
+      <button class="mod-trigger" onclick="toggleMod(this)">
+        <div class="mod-num">05</div>
+        <div class="mod-info">
+          <div class="mod-tag">// Module 05 · Execution & Presentation Layer</div>
+          <div class="mod-name">AI-Powered Brand Plan & Executive Presentations</div>
+          <div class="mod-desc">Build multinational-standard marketing plans and director-level presentations using AI systems</div>
+        </div>
+        <div class="mod-status">Claude · NotebookLM · Excel · Vercel</div>
+        <div class="mod-arrow">›</div>
+      </button>
+      <div class="mod-body">
+
+        <div class="insight" style="margin-top:32px">
+          <div class="insight-text">"Your work is only as strong as how you present it. This module closes the gap between great strategy and great communication."</div>
+          <div class="insight-src">// Module 05 Core Insight</div>
+        </div>
+
+        <div class="mod-grid-2">
+          <div class="mc-block">
+            <div class="mc-label">// Objectives</div>
+            <ul class="mc-list">
+              <li>Build a complete brand plan structure aligned with multinational standards</li>
+              <li>Translate strategy into clear, executive-level slide content</li>
+              <li>Create data-driven visuals: bubble charts, SWOT, price comparisons</li>
+              <li>Use NotebookLM to enhance storytelling flow and slide structure</li>
+              <li>Generate campaign assets and creative directions using AI</li>
+              <li>Deploy the entire system as a reusable PPT engine</li>
+            </ul>
+          </div>
+          <div class="mc-block highlight">
+            <div class="mc-label">// Deliverables</div>
+            <ul class="mc-list">
+              <li>Full brand plan PPT deck — executive and multinational-grade</li>
+              <li>Market analysis slides (bubble charts, competitive maps)</li>
+              <li>Strategic objectives and KPI framework</li>
+              <li>Tactical plan with campaign calendar</li>
+              <li>AI-generated campaign concepts and visuals</li>
+              <li>NotebookLM-enhanced narrative and storytelling</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FRAMEWORK -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// The 3-Step AI Presentation Framework</div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-n">01</div>
+              <div class="step-content">
+                <div class="step-title">Step 1 — Strategic Analysis (Excel + ChatGPT)</div>
+                <div class="step-desc">Build market data in Excel: market share tables, growth trends, price comparison matrices, competitor landscape. Use ChatGPT to interpret raw data into strategic insights. Output: Bubble charts, SWOT summaries, competitive positioning maps, clear strategic objectives.</div>
+                <div class="step-tools"><span class="step-tool">Microsoft Excel</span><span class="step-tool">ChatGPT Analysis</span><span class="step-tool">Bubble Charts</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">02</div>
+              <div class="step-content">
+                <div class="step-title">Step 2 — Campaign Asset Creation (AI Tools)</div>
+                <div class="step-desc">Generate campaign concepts, visual directions, and creative assets using AI tools. Define campaign big idea, supporting messages, channel mix, and execution timeline. Output: Campaign summary slides, visual concepts, tactical calendar ready for agency briefing.</div>
+                <div class="step-tools"><span class="step-tool">AI Campaign Tools</span><span class="step-tool">Visual Generation</span><span class="step-tool">Creative Direction</span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">03</div>
+              <div class="step-content">
+                <div class="step-title">Step 3 — Executive PPT Assembly (Claude + NotebookLM)</div>
+                <div class="step-desc">Feed all analysis and assets to Claude with the master brand plan prompt. Claude structures the narrative, writes insight-driven headlines, and assembles slide-by-slide content. NotebookLM then enhances storytelling flow, removes redundancy, and adds consulting-style structure.</div>
+                <div class="step-tools"><span class="step-tool">Claude</span><span class="step-tool">NotebookLM</span><span class="step-tool">PPT Ready</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wf" style="margin:16px 0 0;flex-wrap:wrap">
+            <div class="wf-step active">Excel (Data)</div><div class="wf-arrow">→</div>
+            <div class="wf-step active">ChatGPT (Analysis)</div><div class="wf-arrow">→</div>
+            <div class="wf-step active">Assets (AI Tools)</div><div class="wf-arrow">→</div>
+            <div class="wf-step active">Claude (PPT Build)</div><div class="wf-arrow">→</div>
+            <div class="wf-step active">NotebookLM (Refine)</div><div class="wf-arrow">→</div>
+            <div class="wf-step active">Final Deck</div>
+          </div>
+        </div>
+
+        <!-- PROMPT LIBRARY -->
+        <div class="mc-block highlight" style="margin-bottom:20px">
+          <div class="mc-label">// Executive Prompt Library — 5 Ready-to-Use Customizable Prompts</div>
+
+          <div style="margin-bottom:20px">
+            <div class="mc-label">Prompt 1 · Full Brand Plan Presentation</div>
+            <div class="prompt-box">
+              <div class="prompt-code">You are a senior pharmaceutical marketing strategist in a multinational company.
+
+Build a COMPLETE, executive-level brand plan presentation.
+
+INPUTS (CUSTOMIZE BEFORE USE):
+- Brand Name: [BRAND]
+- Therapeutic Area: [TA]
+- Country/Market: [MARKET]
+- Target Audience: [HCPs / Patients]
+- Current Situation: [KEY INSIGHTS]
+- Key Competitors: [LIST]
+- Brand Performance: [SALES, GROWTH, SHARE]
+- Positioning Statement: [FROM MODULE 2]
+- Key Challenges: [LIST]
+- Opportunities: [LIST]
+
+SLIDE STRUCTURE TO BUILD:
+Executive Summary · Market Overview · Competitor Landscape · 
+Brand Performance · Key Insights · Strategic Objectives · 
+Positioning · Strategic Imperatives · Tactical Plan · KPIs
+
+STYLE RULES:
+- Multinational pharma standard format
+- ONE key insight per slide headline (not descriptive titles)
+- Max 5 bullet points per slide — no paragraphs
+- Suggest visual type for each slide (chart / diagram / table)
+- Logical narrative: insight → strategy → action</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px">
+            <div class="mc-label">Prompt 2 · Tactical Plan Builder</div>
+            <div class="prompt-box">
+              <div class="prompt-code">You are a senior pharmaceutical marketing manager.
+
+Build a CLEAR, EXECUTABLE tactical plan from the provided strategy.
+
+INPUTS (CUSTOMIZE):
+- Brand: [BRAND]
+- Strategic Objective: [OBJECTIVE]
+- Target Audience: [HCPs / Patients]
+- Key Message: [MESSAGE]
+- Channels: [Digital / F2F / Events / MSL / etc.]
+- Budget Range: [OPTIONAL]
+- Timeframe: [QUARTERLY / ANNUAL]
+
+OUTPUT FORMAT (TABLE):
+Initiative | Activity | Channel | Timing | Objective | Expected KPI
+
+RULES:
+- 3–5 major initiatives maximum
+- Each initiative has 2–4 specific activities
+- Realistic timelines (no vague "Q1-Q4" — be specific)
+- Compliance-aligned language throughout
+- Avoid generic activities — every line must be actionable</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px">
+            <div class="mc-label">Prompt 3 · Campaign Summary Generator</div>
+            <div class="prompt-box">
+              <div class="prompt-code">You are a pharmaceutical marketing expert and creative strategist.
+
+Create a COMPELLING campaign summary for director-level review.
+
+INPUTS (CUSTOMIZE):
+- Brand: [BRAND]
+- Campaign Objective: [OBJECTIVE]
+- Target Audience: [AUDIENCE]
+- Key Insight: [WHAT DRIVES BEHAVIOR]
+- Key Message: [CORE CLAIM]
+- Positioning: [FROM MODULE 2 OUTPUT]
+- Tone: [Professional / Emotional / Bold]
+
+OUTPUT (SLIDE-READY FORMAT):
+1. Campaign Big Idea — 1 powerful concept headline
+2. What It Means — 2–3 sentences of explanation
+3. Key Visual Direction — describe the visual concept
+4. Channel Mix — primary + secondary channels
+5. Expected Impact — measurable outcomes
+
+RULES: Insight-driven, not generic. Every element ties back to the big idea.</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px">
+            <div class="mc-label">Prompt 4 · Executive Slide Enhancer</div>
+            <div class="prompt-box">
+              <div class="prompt-code">You are a senior McKinsey-trained strategy consultant.
+
+IMPROVE the following slide content to meet multinational executive standards.
+
+INPUT: [PASTE YOUR CURRENT SLIDE CONTENT HERE]
+
+INSTRUCTIONS:
+1. Rewrite headline to be INSIGHT-DRIVEN (not descriptive)
+   - Bad: "Market Overview" → Good: "Market Growing 12% — Our Share Declining"
+2. Sharpen bullet points — remove filler, add specificity
+3. Cut anything that doesn't add strategic value
+4. Ensure ONE key message per slide
+5. Suggest the most appropriate visual type
+
+OUTPUT FORMAT:
+- IMPROVED SLIDE TITLE
+- KEY MESSAGE (one sentence)
+- REFINED BULLETS (max 5)
+- VISUAL RECOMMENDATION
+- DESIGN NOTE (layout suggestion)</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="mc-label">Prompt 5 · NotebookLM — PPT Visualization & Storytelling Enhancement</div>
+            <div class="prompt-box">
+              <div class="prompt-code">You are a senior strategy consultant and presentation design expert.
+
+TRANSFORM the following content into a professional, consulting-grade presentation structure.
+
+INPUT: [PASTE FULL PPT TEXT / BRAND PLAN / SLIDE NOTES]
+
+INSTRUCTIONS:
+1. STORYTELLING FLOW
+   - Ensure: Insight → Challenge → Strategy → Action → Impact
+   - Remove redundancy between slides
+   - Strengthen transitions between sections
+
+2. HEADLINE OPTIMIZATION
+   - Every slide title must communicate the KEY FINDING
+   - Use active voice, present tense, specific numbers where possible
+
+3. CONTENT REFINEMENT
+   - Max 5 bullets per slide — eliminate everything else
+   - No paragraphs in slides — convert to crisp bullet points
+   - Each bullet = one distinct, specific idea
+
+4. VISUAL STRUCTURE (FOR EACH SLIDE)
+   - Data slides → [Chart type + axis labels]
+   - Strategy slides → [Framework diagram or 2x2 matrix]
+   - Comparison slides → [Side-by-side table]
+   - Narrative slides → [Icon + text layout]
+
+5. CONSULTING STANDARDS CHECK
+   - Clarity: Can a non-expert understand each slide in 10 seconds?
+   - Specificity: Are all claims backed by numbers or evidence?
+   - Flow: Does each slide set up the next one logically?
+
+OUTPUT FORMAT PER SLIDE:
+- SLIDE TITLE (improved)
+- KEY MESSAGE (one sentence)
+- BULLETS (refined)
+- VISUAL TYPE
+- PRESENTER NOTE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE QUALITY STANDARDS -->
+        <div class="mc-block" style="margin-bottom:20px">
+          <div class="mc-label">// Multinational Slide Quality Standards</div>
+          <div class="mod-grid-3" style="margin:12px 0">
+            <div>
+              <div class="mc-title" style="font-size:14px">Headline Rule</div>
+              <ul class="mc-list">
+                <li>Descriptive: "Market Overview" ← WRONG</li>
+                <li>Insight-driven: "Market Growing 12% Annually — Window to Invest Now" ← RIGHT</li>
+                <li>Every title must communicate a finding or implication</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">Content Density</div>
+              <ul class="mc-list">
+                <li>Maximum 5 bullet points per slide</li>
+                <li>No paragraphs — convert to tight bullets</li>
+                <li>One key idea per bullet</li>
+                <li>"If a slide needs explanation, it's not clear enough"</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mc-title" style="font-size:14px">Visual Hierarchy</div>
+              <ul class="mc-list">
+                <li>Data always shown as chart — not in bullet text</li>
+                <li>Comparisons always in tables</li>
+                <li>Strategic frameworks in 2x2 or matrix format</li>
+                <li>Consistent color language throughout deck</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEFORE AFTER -->
+        <div class="mc-label" style="margin-bottom:12px">// Time Efficiency — AI vs Traditional Approach</div>
+        <div class="mat-wrap">
+          <table class="mat-table">
+            <tr><th>Task</th><th>Traditional</th><th>With AI System</th><th>Time Saved</th></tr>
+            <tr><td>Data Analysis</td><td>1–2 days</td><td class="cell-inv">1–2 hours</td><td>~85%</td></tr>
+            <tr><td>Slide Writing</td><td>1–2 days</td><td class="cell-inv">1 hour</td><td>~90%</td></tr>
+            <tr><td>Design & Assets</td><td>2–3 days</td><td class="cell-inv">1–2 hours</td><td>~80%</td></tr>
+            <tr><td>Storytelling Refinement</td><td>1 day</td><td class="cell-inv">30 minutes</td><td>~94%</td></tr>
+            <tr><td style="font-weight:600">TOTAL</td><td style="font-weight:600">5–8 days</td><td class="cell-inv" style="font-weight:600">4–6 hours</td><td style="font-weight:600">~95%</td></tr>
+          </table>
+        </div>
+
+        <div class="tools-row" style="margin-top:20px">
+          <div class="mc-label" style="width:100%;margin-bottom:8px">// Tools Used</div>
+          <span class="tool-chip primary">Claude</span><span class="tool-chip primary">NotebookLM</span><span class="tool-chip primary">Microsoft Excel</span><span class="tool-chip">ChatGPT</span><span class="tool-chip">Vercel</span><span class="tool-chip">Lovable</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- OUTCOMES -->
+<div class="outcome-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">What You Walk Away With</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="outcome-grid">
+      <div class="out-item reveal"><div class="out-num">01</div><div class="out-text">Automated Marketing Intelligence System</div></div>
+      <div class="out-item reveal"><div class="out-num">02</div><div class="out-text">AI Positioning Engine — Deployed & Shareable</div></div>
+      <div class="out-item reveal"><div class="out-num">03</div><div class="out-text">GE McKinsey Portfolio Decision Engine</div></div>
+      <div class="out-item reveal"><div class="out-num">04</div><div class="out-text">Executive PPT Prompt Library — 5 Prompts</div></div>
+      <div class="out-item reveal"><div class="out-num">05</div><div class="out-text">Reusable AI Marketing Systems Built to Scale</div></div>
+      <div class="out-item reveal"><div class="out-num">06</div><div class="out-text">Ability to Convert Prompts into Deployed Tools</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STACK -->
+<div class="stack-section" id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <span class="sec-line"></span>
+      <h2 class="sec-title">Full Technology Stack</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-item"><span class="stack-name">Claude</span><span class="stack-cat">AI · Deep Strategy</span></div>
+      <div class="stack-item"><span class="stack-name">ChatGPT</span><span class="stack-cat">AI · Content Gen</span></div>
+      <div class="stack-item"><span class="stack-name">n8n</span><span class="stack-cat">Automation</span></div>
+      <div class="stack-item"><span class="stack-name">Apify</span><span class="stack-cat">Web Scraping</span></div>
+      <div class="stack-item"><span class="stack-name">NotebookLM</span><span class="stack-cat">Synthesis</span></div>
+      <div class="stack-item"><span class="stack-name">Perplexity</span><span class="stack-cat">AI Research</span></div>
+      <div class="stack-item"><span class="stack-name">Tavily</span><span class="stack-cat">AI Search</span></div>
+      <div class="stack-item"><span class="stack-name">Vercel</span><span class="stack-cat">Deployment</span></div>
+      <div class="stack-item"><span class="stack-name">Lovable</span><span class="stack-cat">No-Code Apps</span></div>
+      <div class="stack-item"><span class="stack-name">Telegram</span><span class="stack-cat">Delivery</span></div>
+      <div class="stack-item"><span class="stack-name">Airtable</span><span class="stack-cat">Knowledge Base</span></div>
+      <div class="stack-item"><span class="stack-name">Notion</span><span class="stack-cat">Management</span></div>
+      <div class="stack-item"><span class="stack-name">G. Sheets</span><span class="stack-cat">Database</span></div>
+      <div class="stack-item"><span class="stack-name">Excel</span><span class="stack-cat">Analytics</span></div>
+      <div class="stack-item"><span class="stack-name">Feedly</span><span class="stack-cat">News Intel</span></div>
+      <div class="stack-item"><span class="stack-name">Zapier</span><span class="stack-cat">Automation Alt</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final">
+  <div class="f-circle"></div>
+  <div class="f-label reveal">// System Complete · All Modules Unlocked</div>
+  <h2 class="f-title reveal">One Complete<br>AI Operating<br>System</h2>
+  <p class="f-sub reveal">"This course transforms AI from a tool into a complete pharma marketing operating system."</p>
+  <div class="cta-row reveal">
+    <a href="https://aipharmapositioningengine.lovable.app" target="_blank" class="btn">Live Positioning Engine →</a>
+    <a href="https://claude.ai/public/artifacts/adf190e1-d19a-4210-a52c-e6264d48e46e" target="_blank" class="btn btn-ghost">Portfolio Engine →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">AI · Pharma · Marketers</div>
+  <div class="f-meta">Click module headers to expand · Scroll to explore</div>
+  <div class="f-meta">© 2025 · All Systems Operational</div>
+</footer>
+
+<script>
+document.addEventListener('mousemove',e=>{
+  const g=document.getElementById('cg');
+  g.style.left=e.clientX+'px';
+  g.style.top=e.clientY+'px';
+});
+
+function toggleMod(btn){
+  const block=btn.closest('.module-block');
+  const wasOpen=block.classList.contains('open');
+  block.classList.toggle('open',!wasOpen);
+}
+
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('vis'),i*55);
+    }
+  });
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+reveals.forEach(el=>obs.observe(el));
+
+// Nav active state
+const navItems=document.querySelectorAll('.mod-nav-item');
+const modBlocks=document.querySelectorAll('.module-block[id]');
+window.addEventListener('scroll',()=>{
+  let current='';
+  modBlocks.forEach(b=>{
+    if(window.scrollY>=b.offsetTop-200) current=b.id;
+  });
+  navItems.forEach(item=>{
+    item.classList.toggle('active',item.getAttribute('href')==='#'+current);
+  });
+});
+</script>
+</body>
+</html>
